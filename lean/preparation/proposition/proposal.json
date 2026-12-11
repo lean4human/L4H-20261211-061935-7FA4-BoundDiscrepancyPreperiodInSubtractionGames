@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $S$ be a nonempty finite set of positive integers. Two players alternately remove a number of pebbles in $S$ from a heap of size $h\\in\\mathbb{N}$, with a move legal only if it leaves a nonnegative heap size. Each player keeps the pebbles they remove.",
+      "id": "ruleset-domain",
+      "lean_fragment": "  ∃ bound : Nat → Nat, ∀ (subtractions : List Nat) (maximum : Nat),\n    subtractions.Nodup →\n    maximum ∈ subtractions →\n    (∀ s ∈ subtractions, 0 < s ∧ s ≤ maximum) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each of the two settings $X\\in\\{\\mathrm{FvF},\\mathrm{AvA}\\}$, write $o_X(h)$ for the ordered pair of additional payoffs under backward induction, with the mover's payoff first. If no move is legal, the pair is $(0,0)$. If removing $s$ leads to the pair $(a,b)=o_X(h-s)$ with the next mover first, the candidate pair at $h$ is $(s+b,a)$.",
+      "id": "backward-induction",
+      "lean_fragment": "  let outcome (subtractions : List Nat) (antagonistic : Bool) (heap : Nat) : Nat × Nat :=\n    let scores := Nat.rec ([] : List (Nat × Nat))\n      (fun h history =>\n        let best := subtractions.foldl (fun best s =>\n          if 0 < s ∧ s ≤ h then\n            let child := (history[h - s]?).getD (0, 0)\n            prefer antagonistic best (child.2 + s, child.1)\n          else best) (0, 0)\n        history ++ [best])\n      (heap + 1)\n    (scores[heap]?).getD (0, 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The mover maximizes their own payoff. Among tied moves, they maximize the other player's payoff in $\\mathrm{FvF}$ and minimize it in $\\mathrm{AvA}$. Both players use the convention specified by the setting throughout play.",
+      "id": "symmetric-tie-break",
+      "lean_fragment": "  let prefer (antagonistic : Bool) (best candidate : Nat × Nat) : Nat × Nat :=\n    if best.1 > candidate.1 then best\n    else if best.1 < candidate.1 then candidate\n    else if antagonistic then\n      if best.2 ≤ candidate.2 then best else candidate\n    else if candidate.2 ≤ best.2 then best else candidate",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The signed discrepancy is the coordinatewise difference\n$$\n\\Delta_S(h)=o_{\\mathrm{AvA}}(h)-o_{\\mathrm{FvF}}(h)\\in\\mathbb{Z}^{2}.\n$$",
+      "id": "signed-discrepancy",
+      "lean_fragment": "  let discrepancy (subtractions : List Nat) (heap : Nat) : Int × Int :=\n    let friendly := outcome subtractions false heap\n    let antagonistic := outcome subtractions true heap\n    ((antagonistic.1 : Int) - (friendly.1 : Int),\n      (antagonistic.2 : Int) - (friendly.2 : Int))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give a function $B\\colon\\mathbb{N}\\to\\mathbb{N}$ that bounds the preperiod length of the payoff discrepancy in terms of the largest allowed subtraction. Specifically, for every ruleset $S$ with $M=\\max S$, show that there are a heap size $n\\le B(M)$ and a positive integer $p$ such that",
+      "id": "uniform-bound",
+      "lean_fragment": "  ∃ bound : Nat → Nat, ∀ (subtractions : List Nat) (maximum : Nat),\n    subtractions.Nodup →\n    maximum ∈ subtractions →\n    (∀ s ∈ subtractions, 0 < s ∧ s ≤ maximum) →\n    ∃ start period : Nat, start ≤ bound maximum ∧ 0 < period ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\Delta_S(h+p)=\\Delta_S(h)\\qquad\\text{for every heap size }h\\ge n.\n$$\nThe preperiod length is the least index from which the two coordinates of the discrepancy repeat with a common positive period.",
+      "id": "periodic-tail",
+      "lean_fragment": "    ∃ start period : Nat, start ≤ bound maximum ∧ 0 < period ∧\n      ∀ heap : Nat, start ≤ heap →\n        discrepancy subtractions (heap + period) = discrepancy subtractions heap",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0096811c46dbab67310e660ba5f0e14f77ed99aa",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses a single bound as a function of the largest permitted subtraction. For each ruleset it requires a start within that bound and one positive period shared by both payoff differences.",
+      "credit": "Anjali Bhagat, Tanmay Kulkarni, Urban Larsson, and Divya Murali pose Problem Three in Section Six of their paper and give the outcome and discrepancy definitions used here.",
+      "motivation": "The paper asks how long the signed payoff difference between antagonistic and friendly play can take to enter a periodic tail when the largest permitted subtraction is fixed.",
+      "statement": "Give a function $B\\colon\\mathbb{N}\\to\\mathbb{N}$ that bounds the preperiod length of the payoff discrepancy in terms of the largest allowed subtraction. Specifically, for every ruleset $S$ with $M=\\max S$, show that there are a heap size $n\\le B(M)$ and a positive integer $p$ such that\n$$\n\\Delta_S(h+p)=\\Delta_S(h)\\qquad\\text{for every heap size }h\\ge n.\n$$\nThe preperiod length is the least index from which the two coordinates of the discrepancy repeat with a common positive period.",
+      "title": "Bounding the preperiod of payoff discrepancies in subtraction games"
+    },
+    "zh": {
+      "contribution": "目标用最大允许取数作为统一上界函数的参数，要求每个规则集都存在一个不超过该上界的周期起点，并且两个收益差坐标共用同一个正周期。",
+      "credit": "Anjali Bhagat、Tanmay Kulkarni、Urban Larsson 和 Divya Murali 在论文第六节提出第三问，并在第一节和第二节给出收益差及逆向归纳收益的定义。",
+      "motivation": "论文询问最大允许取数固定时，双方对抗与双方友善之间的有符号收益差需要经过多长的前周期才开始重复。",
+      "statement": "给出函数 $B\\colon\\mathbb{N}\\to\\mathbb{N}$，以最大允许取数为参数，界定收益差的前周期长度。具体而言，对每个减法规则集 $S$，令 $M=\\max S$，证明存在堆大小 $n\\le B(M)$ 和正整数 $p$，使得\n$$\n\\Delta_S(h+p)=\\Delta_S(h)\\qquad\\text{对所有堆大小 }h\\ge n\\text{ 成立。}\n$$\n前周期长度是收益差的两个坐标开始按同一个正周期重复的最小下标。",
+      "title": "减法游戏收益差的前周期长度上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-061935-7FA4-BoundDiscrepancyPreperiodInSubtractionGames",
+  "review_scope": {
+    "boundary_cases": "Zero heaps are included and have terminal zero payoffs. A start of zero is permitted, a period must be positive, and the admissible maximum is positive.",
+    "correspondence": {
+      "conclusion": "One function of the maximum bounds a periodic start for every ruleset. From that start onward, the same positive translation preserves the full ordered payoff difference.",
+      "correspondence": "The least periodic start is bounded exactly when some periodic start is bounded. The natural-number witness formulation therefore states the requested preperiod bound.",
+      "definitions": "The signed difference uses antagonistic minus friendly play in the same order as Section One, subsection One. Definition Two supplies the backward induction, and both settings are fixed under role exchange.",
+      "hypotheses": "The move set is finite and nonempty, every allowed move is a positive integer, and the specified maximum occurs in the set and is at least every member. The heap is a natural number.",
+      "reviewer": "site-review-VQR1c9JXSt8JcElbd_2MhiCFPVe-NRV5a8kdjTNemBQ",
+      "scope": "The target reads the discrepancy in the symmetric sense defined by the authors. Problem Two asks about the particular period twice the maximum, and the third problem asks about the start of a periodic tail.",
+      "source_statement": "Section Six, Problem Three, on page thirteen of the second arXiv version asks for a bound on the preperiod length as a function of the maximum allowed subtraction."
+    },
+    "dependencies": "The target imports Mathlib and defines the outcomes and differences locally. Its mathematical definitions trace to the source introduction, the signed discrepancy on page three, and Definition Two.",
+    "domains": "Steps are positive naturals in a finite set represented by a list without duplicates. Heaps and the bound are natural numbers, and differences are ordered pairs of integers.",
+    "nonvacuity": "Every positive maximum has a singleton instance. For each admissible set, periodicity is required at the start and at every later heap for the same positive period.",
+    "preparer": "site-publication-0096811c46dbab67310e660ba5f0e14f77ed99aa",
+    "reviewer": "site-review-VQR1c9JXSt8JcElbd_2MhiCFPVe-NRV5a8kdjTNemBQ",
+    "source_sha256": "a82ca5b21d27fb59c1cdf0a131040dbd3a20c77ef101834539c31f525cc11697",
+    "target_digest": "7f5d787064146b9fd2883641f2bce2dcf821eb37a2d152c9ceb57a4453adcad0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anjali Bhagat",
+      "Tanmay Kulkarni",
+      "Urban Larsson",
+      "Divya Murali"
+    ],
+    "locator": "Section Six, Problem Three, page thirteen. See Section One, subsection One, page three for the discrepancy, and Definition Two on pages four and five for the outcome.",
+    "path": "README.md",
+    "prior_credit": "The four authors pose the preperiod bound question and provide the discrepancy and backward induction definitions used in the target.",
+    "revision": "0096811c46dbab67310e660ba5f0e14f77ed99aa",
+    "sha256": "a82ca5b21d27fb59c1cdf0a131040dbd3a20c77ef101834539c31f525cc11697"
+  },
+  "source_digest": "a82ca5b21d27fb59c1cdf0a131040dbd3a20c77ef101834539c31f525cc11697",
+  "sources": {
+    "README.md": {
+      "sha256": "a82ca5b21d27fb59c1cdf0a131040dbd3a20c77ef101834539c31f525cc11697"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let prefer (antagonistic : Bool) (best candidate : Nat × Nat) : Nat × Nat :=\n    if best.1 > candidate.1 then best\n    else if best.1 < candidate.1 then candidate\n    else if antagonistic then\n      if best.2 ≤ candidate.2 then best else candidate\n    else if candidate.2 ≤ best.2 then best else candidate\n  let outcome (subtractions : List Nat) (antagonistic : Bool) (heap : Nat) : Nat × Nat :=\n    let scores := Nat.rec ([] : List (Nat × Nat))\n      (fun h history =>\n        let best := subtractions.foldl (fun best s =>\n          if 0 < s ∧ s ≤ h then\n            let child := (history[h - s]?).getD (0, 0)\n            prefer antagonistic best (child.2 + s, child.1)\n          else best) (0, 0)\n        history ++ [best])\n      (heap + 1)\n    (scores[heap]?).getD (0, 0)\n  let discrepancy (subtractions : List Nat) (heap : Nat) : Int × Int :=\n    let friendly := outcome subtractions false heap\n    let antagonistic := outcome subtractions true heap\n    ((antagonistic.1 : Int) - (friendly.1 : Int),\n      (antagonistic.2 : Int) - (friendly.2 : Int))\n  ∃ bound : Nat → Nat, ∀ (subtractions : List Nat) (maximum : Nat),\n    subtractions.Nodup →\n    maximum ∈ subtractions →\n    (∀ s ∈ subtractions, 0 < s ∧ s ≤ maximum) →\n    ∃ start period : Nat, start ≤ bound maximum ∧ 0 < period ∧\n      ∀ heap : Nat, start ≤ heap →\n        discrepancy subtractions (heap + period) = discrepancy subtractions heap\n",
+    "state": "preparing",
+    "target_digest": "7f5d787064146b9fd2883641f2bce2dcf821eb37a2d152c9ceb57a4453adcad0"
+  },
+  "target_id": "proposition"
+}

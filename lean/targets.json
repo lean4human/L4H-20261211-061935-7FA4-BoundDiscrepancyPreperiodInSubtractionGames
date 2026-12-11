@@ -24,6 +24,30 @@
           "value": "只依赖最大允许取数的统一上界，可控制两个收益差坐标进入周期尾部前的长度。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero heaps are included and have terminal zero payoffs. A start of zero is permitted, a period must be positive, and the admissible maximum is positive.",
+        "correspondence": {
+          "conclusion": "One function of the maximum bounds a periodic start for every ruleset. From that start onward, the same positive translation preserves the full ordered payoff difference.",
+          "correspondence": "The least periodic start is bounded exactly when some periodic start is bounded. The natural-number witness formulation therefore states the requested preperiod bound.",
+          "definitions": "The signed difference uses antagonistic minus friendly play in the same order as Section One, subsection One. Definition Two supplies the backward induction, and both settings are fixed under role exchange.",
+          "hypotheses": "The move set is finite and nonempty, every allowed move is a positive integer, and the specified maximum occurs in the set and is at least every member. The heap is a natural number.",
+          "reviewer": "site-review-VQR1c9JXSt8JcElbd_2MhiCFPVe-NRV5a8kdjTNemBQ",
+          "scope": "The target reads the discrepancy in the symmetric sense defined by the authors. Problem Two asks about the particular period twice the maximum, and the third problem asks about the start of a periodic tail.",
+          "source_statement": "Section Six, Problem Three, on page thirteen of the second arXiv version asks for a bound on the preperiod length as a function of the maximum allowed subtraction."
+        },
+        "dependencies": "The target imports Mathlib and defines the outcomes and differences locally. Its mathematical definitions trace to the source introduction, the signed discrepancy on page three, and Definition Two.",
+        "domains": "Steps are positive naturals in a finite set represented by a list without duplicates. Heaps and the bound are natural numbers, and differences are ordered pairs of integers.",
+        "evidence": {
+          "audit_sha256": "a031b61066ab92fd5f8c2ba319f339919691e91c35bd42e3d156e0a8264552f1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b8e391a9c378ff7074af8811290e729213cc61f474f9a9d0e0d8a7c262df8e10"
+        },
+        "nonvacuity": "Every positive maximum has a singleton instance. For each admissible set, periodicity is required at the start and at every later heap for the same positive period.",
+        "preparer": "site-publication-0096811c46dbab67310e660ba5f0e14f77ed99aa",
+        "reviewer": "site-review-VQR1c9JXSt8JcElbd_2MhiCFPVe-NRV5a8kdjTNemBQ",
+        "source_sha256": "a82ca5b21d27fb59c1cdf0a131040dbd3a20c77ef101834539c31f525cc11697",
+        "target_digest": "7f5d787064146b9fd2883641f2bce2dcf821eb37a2d152c9ceb57a4453adcad0"
+      },
       "source": {
         "authors": [
           "Anjali Bhagat",
@@ -37,7 +61,7 @@
         "revision": "0096811c46dbab67310e660ba5f0e14f77ed99aa",
         "sha256": "a82ca5b21d27fb59c1cdf0a131040dbd3a20c77ef101834539c31f525cc11697"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7f5d787064146b9fd2883641f2bce2dcf821eb37a2d152c9ceb57a4453adcad0"
     }
   }

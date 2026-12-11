@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Membership rules out an empty list, and positivity applied to the member designated as maximum rules out maximum zero.",
+      "clause": "ruleset-domain",
+      "conclusion": "These premises identify exactly the nonempty finite positive rulesets with their greatest element.",
+      "definitions": "A finite set is presented by a list without duplicates, with legal step sizes drawn from the positive natural numbers.",
+      "dependencies": "List membership and absence of duplicates express the set model, and the order of entries leaves the selected payoff pair unchanged.",
+      "hypotheses": "The maximum must occur in the list, and every entry must be positive and at most that maximum.",
+      "nonvacuity": "Each positive natural number is the maximum of its singleton ruleset, so every eligible maximum has an instance.",
+      "quantifiers": "The target ranges over every list representing an allowed finite set and every natural number designated as its maximum.",
+      "scope_and_credit": "The game domain is from the authors’ introduction on page one, and Problem Three on page thirteen presupposes a finite maximum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero heap and whenever all steps exceed the heap, the initial zero pair survives. The final lookup is within the history built through the requested heap.",
+      "clause": "backward-induction",
+      "conclusion": "A terminal heap yields the zero pair. Otherwise the fold chooses the preferred pair among the legal child outcomes after role reversal and addition.",
+      "definitions": "The ordered pair has the current mover first. A removal adds its size to the second child coordinate and moves the first child coordinate into second place.",
+      "dependencies": "Definition Two uses the dual setting at each move. Both symmetric conventions are fixed by the dual, so the recursive lookup uses the same convention.",
+      "hypotheses": "A move must occur in the list, be positive, and be at most the current heap. The smaller child heap then indexes a history entry.",
+      "nonvacuity": "A legal candidate has a strictly positive first coordinate and beats the starting zero pair. A move of the whole heap is legal when it belongs to the ruleset.",
+      "quantifiers": "The outcome is computed for every nonnegative heap and each of the two symmetric conventions, using earlier heaps recursively.",
+      "scope_and_credit": "Section One, subsection One, and Definition Two on pages four and five give the mover-first recurrence and terminal outcome.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If both coordinates agree, keeping either candidate yields the same pair, even if different moves produce that pair.",
+      "clause": "symmetric-tie-break",
+      "conclusion": "The fold implements the required order on payoff pairs whether the first coordinate has a unique or a tied maximum.",
+      "definitions": "The first coordinate has priority. If the first coordinates agree, friendliness picks the greater second coordinate and antagonism picks the lesser.",
+      "dependencies": "The Boolean convention is held constant in the history, using symmetry under the role exchange in Definition Two.",
+      "hypotheses": "The second-coordinate comparison is applied after the first-coordinate equality is established by the two strict comparisons.",
+      "nonvacuity": "The rule applies to any nonempty legal move set, including singletons and heaps with several maximizing moves.",
+      "quantifiers": "At every nonterminal heap the same comparison rule orders all candidate pairs for the selected symmetric convention.",
+      "scope_and_credit": "The two conventions and their priority rules are due to the paper’s four authors in Section One and Definition Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a terminal heap both pairs vanish. Integer subtraction preserves negative as well as positive differences on general heaps.",
+      "clause": "signed-discrepancy",
+      "conclusion": "The result is the ordered signed difference of the two outcome pairs, with first and second players compared separately.",
+      "definitions": "The two entries are formed by subtracting the friendly payoff from the corresponding antagonistic payoff after converting to integers.",
+      "dependencies": "The two outcome evaluations are the friendly and antagonistic instances of the same mover-first backward induction.",
+      "hypotheses": "Both evaluations use the same legal moves, and both pairs are written in current-mover order at the initial heap.",
+      "nonvacuity": "Table One exhibits a negative second-coordinate discrepancy at heap fourteen for steps three and five, so signed values have mathematical content.",
+      "quantifiers": "For each ruleset and each heap the same heap is evaluated in both symmetric settings, with both player coordinates retained.",
+      "scope_and_credit": "The discrepancy orientation is stated in Section One, subsection One, on page three and illustrated in Table One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The function may take any natural value at zero because the admissible rulesets have positive maximum. A start at zero is allowed.",
+      "clause": "uniform-bound",
+      "conclusion": "The conclusion requires a common bound on starts for every admissible ruleset sharing a maximum, with a positive period available for each.",
+      "definitions": "The argument of the bound is the largest permitted subtraction. The start is a natural heap size at most the bound at that argument.",
+      "dependencies": "The periodic equality uses the signed outcome difference defined below the two symmetric outcome evaluations.",
+      "hypotheses": "The list has distinct positive entries and includes its designated maximum. These conditions determine the argument of the bound uniquely.",
+      "nonvacuity": "The universal statement applies to every singleton and every larger finite positive ruleset, including multiple distinct rulesets with the same maximum.",
+      "quantifiers": "A single function from naturals to naturals is chosen before the universal ruleset and maximum quantifiers. The start and period may depend on the ruleset.",
+      "scope_and_credit": "The witness function captures the bound requested by Section Six, Problem Three, of Bhagat, Kulkarni, Larsson, and Murali.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first heap at the start is included by the weak inequality. A constant tail permits period one, and period zero is excluded by the strict inequality.",
+      "clause": "periodic-tail",
+      "conclusion": "An admissible start bounds the least such start by well ordering of the natural numbers. Conversely a bound on the least start supplies a witness.",
+      "definitions": "A periodic start is an index from which translating by the same positive integer preserves the entire ordered difference pair.",
+      "dependencies": "Equality of pairs enforces both coordinate equalities simultaneously and uses the paper’s signed payoff difference.",
+      "hypotheses": "The pair is computed under the fixed positive ruleset, and the period is positive while the start is bounded by the value at the maximum.",
+      "nonvacuity": "Equality must hold on an infinite tail for the selected period, with the same period in both coordinates.",
+      "quantifiers": "After the start and one positive period are chosen for this ruleset, the equality must hold for every natural heap at least as large as the start.",
+      "scope_and_credit": "Problem Three asks for a bound on the preperiod. Problem Two separately asks whether twice the maximum is an eventual period.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b8e391a9c378ff7074af8811290e729213cc61f474f9a9d0e0d8a7c262df8e10",
+  "repository": "lean4human/L4H-20261211-061935-7FA4-BoundDiscrepancyPreperiodInSubtractionGames",
+  "reviewer_operation": "site-review-VQR1c9JXSt8JcElbd_2MhiCFPVe-NRV5a8kdjTNemBQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete scope comes from Section Six, Problem Three, page thirteen, read with the positive-step game introduced on page one, the signed discrepancy in Section One, subsection One, and Definition Two on pages four and five. The anchors account for the ruleset domain, the terminal and recursive payoff, the two tie-breaking rules, the signed order of subtraction, the globally quantified bound, and the one positive period used for every later heap and both coordinates. The nearby question about twice the maximum has its own number. Problem Three asks for a preperiod bound, so a witness start within the bound gives exactly the required upper bound on the least periodic start.",
+  "source_digest": "a82ca5b21d27fb59c1cdf0a131040dbd3a20c77ef101834539c31f525cc11697",
+  "target_id": "proposition"
+}
