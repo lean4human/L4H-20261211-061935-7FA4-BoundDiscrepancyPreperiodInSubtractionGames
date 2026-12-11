@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-061935-7FA4-BoundDiscrepancyPreperiodInSubtractionGames",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Give a function $B\\colon\\mathbb{N}\\to\\mathbb{N}$ that bounds the preperiod length of the payoff discrepancy in terms of the largest allowed subtraction. Specifically, for every ruleset $S$ with $M=\\max S$, show that there are a heap size $n\\le B(M)$ and a positive integer $p$ such that\n$$\n\\Delta_S(h+p)=\\Delta_S(h)\\qquad\\text{for every heap size }h\\ge n.\n$$\nThe preperiod length is the least index from which the two coordinates of the discrepancy repeat with a common positive period.",
+          "title": "Bounding the preperiod of payoff discrepancies in subtraction games",
+          "value": "A uniform bound in the largest permitted move measures how far the two payoff differences can be from their periodic tail."
+        },
+        "zh": {
+          "statement": "给出函数 $B\\colon\\mathbb{N}\\to\\mathbb{N}$，以最大允许取数为参数，界定收益差的前周期长度。具体而言，对每个减法规则集 $S$，令 $M=\\max S$，证明存在堆大小 $n\\le B(M)$ 和正整数 $p$，使得\n$$\n\\Delta_S(h+p)=\\Delta_S(h)\\qquad\\text{对所有堆大小 }h\\ge n\\text{ 成立。}\n$$\n前周期长度是收益差的两个坐标开始按同一个正周期重复的最小下标。",
+          "title": "减法游戏收益差的前周期长度上界",
+          "value": "只依赖最大允许取数的统一上界，可控制两个收益差坐标进入周期尾部前的长度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anjali Bhagat",
+          "Tanmay Kulkarni",
+          "Urban Larsson",
+          "Divya Murali"
+        ],
+        "locator": "Section Six, Problem Three, page thirteen. See Section One, subsection One, page three for the discrepancy, and Definition Two on pages four and five for the outcome.",
+        "path": "README.md",
+        "prior_credit": "The four authors pose the preperiod bound question and provide the discrepancy and backward induction definitions used in the target.",
+        "revision": "0096811c46dbab67310e660ba5f0e14f77ed99aa",
+        "sha256": "a82ca5b21d27fb59c1cdf0a131040dbd3a20c77ef101834539c31f525cc11697"
+      },
+      "state": "preparing",
+      "target_digest": "7f5d787064146b9fd2883641f2bce2dcf821eb37a2d152c9ceb57a4453adcad0"
+    }
+  }
 }
