@@ -34,11 +34,11 @@
         "locator": "Section Six, Problem Three, page thirteen. See Section One, subsection One, page three for the discrepancy, and Definition Two on pages four and five for the outcome.",
         "path": "README.md",
         "prior_credit": "The four authors pose the preperiod bound question and provide the discrepancy and backward induction definitions used in the target.",
-        "revision": "0096811c46dbab67310e660ba5f0e14f77ed99aa",
-        "sha256": "a82ca5b21d27fb59c1cdf0a131040dbd3a20c77ef101834539c31f525cc11697"
+        "revision": "81bf9f035adce065aff109098da1b2c195aac7d8",
+        "sha256": "8a5fd52f24e7d8028bcba9a772d20f08c76c47d89b332c23f49335374d58b3e3"
       },
       "state": "preparing",
-      "target_digest": "7f5d787064146b9fd2883641f2bce2dcf821eb37a2d152c9ceb57a4453adcad0"
+      "target_digest": "175a5785a06d834f2dcac71492b3ca4c7b585d89869ef32d22930484b36366fa"
     }
   }
 }
