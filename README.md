@@ -21,6 +21,24 @@ $$
 \Delta_S(h)=o_{\mathrm{AvA}}(h)-o_{\mathrm{FvF}}(h)\in\mathbb{Z}^{2}.
 $$
 
+## Source attribution
+
+Authors: Anjali Bhagat, Tanmay Kulkarni, Urban Larsson, Divya Murali
+
+Location: Section Six, Problem Three, page thirteen. See Section One, subsection One, page three for the discrepancy, and Definition Two on pages four and five for the outcome.
+
+The four authors pose the preperiod bound question and provide the discrepancy and backward induction definitions used in the target.
+
+Previous manuscript commit: `0096811c46dbab67310e660ba5f0e14f77ed99aa`
+
+## 中文题面
+
+给出函数 $B\colon\mathbb{N}\to\mathbb{N}$，以最大允许取数为参数，界定收益差的前周期长度。具体而言，对每个减法规则集 $S$，令 $M=\max S$，证明存在堆大小 $n\le B(M)$ 和正整数 $p$，使得
+$$
+\Delta_S(h+p)=\Delta_S(h)\qquad\text{对所有堆大小 }h\ge n\text{ 成立。}
+$$
+前周期长度是收益差的两个坐标开始按同一个正周期重复的最小下标。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace

@@ -8,7 +8,7 @@ def wishpool_target_prop : Prop :=
       if best.2 ≤ candidate.2 then best else candidate
     else if candidate.2 ≤ best.2 then best else candidate
   let outcome (subtractions : List Nat) (antagonistic : Bool) (heap : Nat) : Nat × Nat :=
-    let scores := Nat.rec ([] : List (Nat × Nat))
+    let scores : List (Nat × Nat) := Nat.rec ([] : List (Nat × Nat))
       (fun h history =>
         let best := subtractions.foldl (fun best s =>
           if 0 < s ∧ s ≤ h then
